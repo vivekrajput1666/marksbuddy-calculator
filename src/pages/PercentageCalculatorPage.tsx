@@ -3,10 +3,10 @@ import Calculator from "../components/calculator";
 
 export function meta() {
   const title =
-    "Percentage Calculator Online – Free Exam Marks Calculator | MarksBuddy";
+    "Free Percentage Calculator for Exam Marks | MarksBuddy";
 
   const description =
-    "Calculate your exam percentage online for free. Enter obtained marks and total marks to get instant results. Learn percentage formulas and examples with MarksBuddy.";
+    "Calculate exam percentage online for free with MarksBuddy. Enter your obtained marks and total marks to get instant results. Learn the formula with examples.";
 
   return [
     { title },
@@ -18,6 +18,8 @@ export function meta() {
       content:
         "https://marksbuddy-calculator.vercel.app/percentage-calculator",
     },
+    { name: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
   ];
@@ -35,9 +37,9 @@ export function links() {
 function PercentageCalculatorPage() {
   const faqs = [
     {
-      question: "How do I calculate percentage from marks?",
+      question: "How do I calculate percentage from exam marks?",
       answer:
-        "Divide your obtained marks by the total marks and multiply the result by 100.",
+        "Divide your obtained marks by the total maximum marks and multiply the result by 100. For example, 400 out of 500 gives you 80%.",
     },
     {
       question: "What is the percentage of 400 out of 500?",
@@ -45,74 +47,105 @@ function PercentageCalculatorPage() {
         "400 divided by 500 and multiplied by 100 equals 80%.",
     },
     {
-      question: "Is this percentage calculator free?",
+      question: "How can I calculate  percentage without a calculator?",
       answer:
-        "Yes. MarksBuddy provides a free online percentage calculator without registration.",
+        "Divide your obtained marks by the maximum marks and multiply by 100. You can also use the MarksBuddy calculator to get the result instantly.",
     },
     {
-      question: "Can I calculate school and college percentages?",
+      question: "Is MarksBuddy's percentage calculator free?",
       answer:
-        "Yes. You can use this calculator for school, college and university examinations.",
+        "Yes. MarksBuddy provides a free online percentage calculator that you can use without registration.",
     },
     {
-      question: "What is the percentage formula?",
+      question: "Can I calculate school and college exam percentages?",
       answer:
-        "Percentage = (Obtained Marks / Total Marks) × 100.",
+        "Yes. The percentage formula can be used for school, college and university examination marks.",
+    },
+    {
+      question: "What is the formula for calculating percentage?",
+      answer:
+        "Percentage = (Obtained Marks / Total Maximum Marks) × 100.",
     },
   ];
 
   return (
     <div className="min-h-screen bg-slate-50">
-      {/* Header */}
       <header className="bg-white border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-5 py-5 flex items-center justify-between">
           <Link to="/" className="text-2xl font-extrabold text-gray-900">
             Marks<span className="text-purple-600">Buddy</span>
           </Link>
 
-          <Link
-            to="/"
-            className="text-purple-600 font-semibold hover:text-purple-800"
-          >
-            Home
-          </Link>
+          <nav className="flex items-center gap-5">
+            <Link
+              to="/"
+              className="text-purple-600 font-semibold hover:text-purple-800"
+            >
+              Home
+            </Link>
+
+            <Link
+              to="/cgpa-calculator"
+              className="text-gray-600 font-semibold hover:text-purple-700"
+            >
+              CGPA Calculator
+            </Link>
+          </nav>
         </div>
       </header>
 
       <main className="max-w-5xl mx-auto px-5 py-12 space-y-10">
-        {/* Introduction */}
         <section className="text-center">
           <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-            Free Online Percentage Calculator
+            Free Online Percentage Calculator for Exam Marks
           </h1>
 
           <p className="text-gray-600 leading-7 max-w-3xl mx-auto">
-            Calculate your exam percentage quickly using MarksBuddy.
-            Enter your obtained marks and total marks to calculate
-            your percentage for school, college and university exams.
-            Get accurate results instantly without registration.
+            Calculate your exam percentage online with MarksBuddy.
+            Enter your obtained marks and total maximum marks to find
+            your percentage instantly. This free marks percentage
+            calculator is useful for school, college and university
+            students.
           </p>
         </section>
 
-        {/* Calculator */}
-        <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 sm:p-8">
+        <section
+          className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 sm:p-8"
+          aria-label="Percentage calculator"
+        >
           <h2 className="text-2xl font-bold text-gray-900 text-center mb-6">
-            Calculate Your Percentage
+            Calculate Your Exam Percentage
           </h2>
 
           <Calculator />
         </section>
 
-        {/* Formula */}
         <article className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">
-            Percentage Formula
+            What Is Exam Percentage?
+          </h2>
+
+          <p className="text-gray-600 leading-7">
+            Exam percentage represents the marks you obtained compared
+            with the maximum marks available in an examination. It is
+            commonly used by schools, colleges and universities to
+            understand academic performance.
+          </p>
+
+          <p className="text-gray-600 leading-7 mt-4">
+            For example, if you score 420 marks out of 500, your
+            examination percentage is 84%.
+          </p>
+        </article>
+
+        <article className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            Percentage Calculation Formula
           </h2>
 
           <p className="text-gray-600 leading-7 mb-5">
-            Percentage tells you how many marks you obtained compared
-            with the total marks available in an examination.
-            It is a common way to measure academic performance.
+            You can calculate your examination percentage using a
+            simple mathematical formula.
           </p>
 
           <div className="bg-purple-50 border border-purple-100 rounded-xl p-5 text-center">
@@ -120,20 +153,31 @@ function PercentageCalculatorPage() {
               Percentage = (Obtained Marks / Total Marks) × 100
             </p>
           </div>
+
+          <div className="mt-5 space-y-3 text-gray-600 leading-7">
+            <p>
+              <strong className="text-gray-900">Obtained Marks:</strong>{" "}
+              The marks you scored in your examination.
+            </p>
+
+            <p>
+              <strong className="text-gray-900">Total Marks:</strong>{" "}
+              The maximum marks available in the examination.
+            </p>
+          </div>
         </article>
 
-        {/* Example */}
         <article className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">
-            Percentage Calculation Example
+            How to Calculate Percentage from Marks?
           </h2>
 
           <p className="text-gray-600 leading-7">
             Suppose you scored 420 marks out of 500 in your examination.
-            You can calculate your percentage as follows:
+            Here is how to calculate your percentage manually.
           </p>
 
-          <div className="bg-gray-50 rounded-xl p-5 mt-5 space-y-2">
+          <div className="bg-gray-50 rounded-xl p-5 mt-5 space-y-3">
             <p className="text-gray-800 font-medium">
               Obtained Marks = 420
             </p>
@@ -152,31 +196,29 @@ function PercentageCalculatorPage() {
           </div>
         </article>
 
-        {/* Steps */}
         <article className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">
-            How to Calculate Exam Percentage?
+            Steps to Calculate Your Exam Percentage
           </h2>
 
-          <p className="text-gray-600 leading-7 mb-5">
-            Follow these simple steps to calculate your examination
-            percentage manually:
-          </p>
-
           <ol className="list-decimal pl-6 space-y-3 text-gray-600 leading-7">
-            <li>Enter the marks you obtained in your examination.</li>
-            <li>Enter the maximum possible marks.</li>
-            <li>Divide obtained marks by total marks.</li>
+            <li>Find the marks you obtained in your examination.</li>
+            <li>Find the maximum possible marks.</li>
+            <li>Divide your obtained marks by the maximum marks.</li>
             <li>Multiply the result by 100.</li>
-            <li>Your examination percentage is calculated.</li>
+            <li>The final result is your examination percentage.</li>
           </ol>
         </article>
 
-        {/* More Examples */}
         <article className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
           <h2 className="text-2xl font-bold text-gray-900 mb-5">
-            Percentage Examples for Students
+            Percentage Calculation Examples for Students
           </h2>
+
+          <p className="text-gray-600 leading-7 mb-5">
+            These examples show how different examination marks
+            convert into percentages.
+          </p>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
@@ -189,43 +231,41 @@ function PercentageCalculatorPage() {
               </thead>
 
               <tbody className="text-gray-600">
-                <tr>
-                  <td className="p-3 border">450</td>
-                  <td className="p-3 border">500</td>
-                  <td className="p-3 border font-semibold text-green-700">
-                    90%
-                  </td>
-                </tr>
-
-                <tr>
-                  <td className="p-3 border">400</td>
-                  <td className="p-3 border">500</td>
-                  <td className="p-3 border font-semibold text-green-700">
-                    80%
-                  </td>
-                </tr>
-
-                <tr>
-                  <td className="p-3 border">350</td>
-                  <td className="p-3 border">500</td>
-                  <td className="p-3 border font-semibold text-green-700">
-                    70%
-                  </td>
-                </tr>
-
-                <tr>
-                  <td className="p-3 border">420</td>
-                  <td className="p-3 border">600</td>
-                  <td className="p-3 border font-semibold text-green-700">
-                    70%
-                  </td>
-                </tr>
+                {[
+                  [450, 500, "90%"],
+                  [400, 500, "80%"],
+                  [350, 500, "70%"],
+                  [420, 600, "70%"],
+                  [375, 500, "75%"],
+                  [480, 600, "80%"],
+                ].map(([obtained, total, percentage]) => (
+                  <tr key={`${obtained}-${total}`}>
+                    <td className="p-3 border">{obtained}</td>
+                    <td className="p-3 border">{total}</td>
+                    <td className="p-3 border font-semibold text-green-700">
+                      {percentage}
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
         </article>
 
-        {/* FAQ */}
+        <article className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            Why Use MarksBuddy Percentage Calculator?
+          </h2>
+
+          <ul className="list-disc pl-6 space-y-3 text-gray-600 leading-7">
+            <li>Free online percentage calculation.</li>
+            <li>Quick results for examination marks.</li>
+            <li>Simple percentage formula and examples.</li>
+            <li>Useful for school, college and university students.</li>
+            <li>No registration required.</li>
+          </ul>
+        </article>
+
         <section>
           <h2 className="text-2xl font-bold text-gray-900 text-center mb-6">
             Frequently Asked Questions
@@ -249,18 +289,34 @@ function PercentageCalculatorPage() {
           </div>
         </section>
 
-        {/* Back to homepage */}
+        <section className="bg-purple-50 border border-purple-100 rounded-2xl p-7 text-center">
+          <h2 className="text-2xl font-bold text-gray-900 mb-3">
+            Need to Calculate Your CGPA?
+          </h2>
+
+          <p className="text-gray-600 leading-7 mb-5">
+            Use our free CGPA calculator to calculate your cumulative
+            grade point average using subject credits and grade points.
+          </p>
+
+          <Link
+            to="/cgpa-calculator"
+            className="inline-block bg-purple-600 hover:bg-purple-700 text-white font-semibold px-6 py-3 rounded-xl transition"
+          >
+            Try CGPA Calculator
+          </Link>
+        </section>
+
         <div className="text-center pb-8">
           <Link
             to="/"
-            className="inline-block bg-purple-600 hover:bg-purple-700 text-white font-semibold px-6 py-3 rounded-xl transition"
+            className="inline-block text-purple-700 font-semibold hover:text-purple-900"
           >
-            Explore More Student Calculators
+            ← Back to MarksBuddy Home
           </Link>
         </div>
       </main>
 
-      {/* Footer */}
       <footer className="bg-white border-t border-gray-100 py-6 text-center">
         <p className="text-sm text-gray-500">
           © {new Date().getFullYear()} MarksBuddy. Made for students.
